@@ -106,7 +106,7 @@ function handleClick(p) {
     return;
   }
   if (state.screen === 'win' || state.screen === 'lose') {
-    if (inRect(p, { x: VIEW.width / 2 - 140, y: 430, w: 280, h: 54 })) restart();
+    if (inRect(p, { x: VIEW.width / 2 - 140, y: 448, w: 280, h: 54 })) restart();
     return;
   }
   if (state.overlay) { handleOverlayClick(p); return; }

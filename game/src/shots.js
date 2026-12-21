@@ -21,7 +21,7 @@ export function stageShot(name, state) {
     state.flameFound = [true, false, false];
     state.inventory = ['screwdriver', 'clueB', 'crank'];
     state.bookSeq = ['sun', 'moon', 'wave', 'star'];
-    state.message = 'Lock 1 open, two digits in the notebook. Clue II waits in your hand — burn it for the third digit, but the lantern holds one burn and the air is thinning.';
+    state.message = 'Lock 1 open, two digits banked. Burn Clue II for the third — but one burn of oil remains, and the air is thinning.';
     return;
   }
   if (name === 'burn') {

@@ -77,7 +77,7 @@ function lanternGlow(ctx, state, t) {
   const cx = 475, cy = 392;
   const oilFrac = Math.min(1, state.oil / 3);
   const flicker = 1 + Math.sin(t * 7.3) * 0.03 + Math.sin(t * 13.7) * 0.02;
-  const radius = (120 + 340 * oilFrac) * flicker;
+  const radius = (190 + 320 * oilFrac) * flicker;
   const g = ctx.createRadialGradient(cx, cy, 10, cx, cy, radius);
   g.addColorStop(0, P.glowCore);
   g.addColorStop(0.35, P.glow);
@@ -194,8 +194,12 @@ function drawVault(ctx, state, t) {
   const f = state.flags;
   // Lantern pedestal.
   const l = SPOTS.lantern;
-  ctx.fillStyle = P.stoneDark; rr(ctx, l.x + 8, l.y + 96, 58, 54, 4); ctx.fill();
+  ctx.fillStyle = P.stone; rr(ctx, l.x + 8, l.y + 96, 58, 54, 4); ctx.fill();
   ctx.strokeStyle = P.trim; ctx.lineWidth = 2; rr(ctx, l.x + 8, l.y + 96, 58, 54, 4); ctx.stroke();
+  ctx.fillStyle = P.stoneDark;
+  ctx.fillRect(l.x + 14, l.y + 112, 46, 5);
+  ctx.fillRect(l.x + 14, l.y + 128, 46, 5);
+  text(ctx, 'pedestal', l.x + 37, l.y + 141, 9, P.dim, 'center');
   const lx = l.x + 37, ly = l.y + 52;
   ctx.strokeStyle = P.brassDark; ctx.lineWidth = 3;
   ctx.strokeRect(lx - 18, ly - 30, 36, 58);
@@ -228,8 +232,13 @@ function drawVault(ctx, state, t) {
     ctx.beginPath(); ctx.moveTo(d.x + d.w / 2 - 26, d.y + 306); ctx.lineTo(d.x + d.w / 2 + 26, d.y + 306); ctx.stroke();
     ctx.beginPath(); ctx.moveTo(d.x + d.w / 2, d.y + 280); ctx.lineTo(d.x + d.w / 2, d.y + 332); ctx.stroke();
   } else {
-    text(ctx, 'OPEN', d.x + d.w / 2, d.y + 200, 34, P.paperInk, 'center', FONT, 'bold');
-    text(ctx, 'click to step out', d.x + d.w / 2, d.y + 236, 14, P.paperInk, 'center');
+    const dg = ctx.createRadialGradient(d.x + d.w / 2, d.y + 180, 20, d.x + d.w / 2, d.y + 180, 240);
+    dg.addColorStop(0, 'rgba(255,244,200,0.95)');
+    dg.addColorStop(1, 'rgba(255,233,176,0.25)');
+    ctx.fillStyle = dg;
+    rr(ctx, d.x + 14, d.y + 14, d.w - 28, d.h - 28, 8); ctx.fill();
+    text(ctx, 'OPEN', d.x + d.w / 2, d.y + 120, 36, P.paperInk, 'center', FONT, 'bold');
+    text(ctx, 'click to step out', d.x + d.w / 2, d.y + 154, 14, P.paperInk, 'center');
   }
   text(ctx, 'THE VAULT DOOR', d.x + d.w / 2, d.y + 34, 15, P.amber, 'center', FONT, 'bold');
   // Keypad on the door.
@@ -308,7 +317,7 @@ function drawPump(ctx, state) {
   ctx.strokeStyle = f.winchCranked ? P.green : P.brass; ctx.lineWidth = 5;
   ctx.beginPath(); ctx.arc(w.x + 48, w.y + 42, 22, 0, Math.PI * 2); ctx.stroke();
   ctx.beginPath(); ctx.moveTo(w.x + 48, w.y + 42); ctx.lineTo(w.x + 48, w.y + 20); ctx.stroke();
-  text(ctx, f.winchCranked ? 'winch: done' : 'winch: needs crank', w.x + 48, w.y + 82, 11, P.dim, 'center');
+  text(ctx, f.winchCranked ? 'winch done' : 'needs crank', w.x + 48, w.y + 82, 11, P.dim, 'center');
   // Air pump valve.
   const va = SPOTS.valve;
   ctx.fillStyle = P.stoneDark; rr(ctx, va.x, va.y, va.w, va.h, 6); ctx.fill();
@@ -423,7 +432,7 @@ function drawBottom(ctx, state, t) {
   ctx.fillRect(0, 598, VIEW.width, 122);
   ctx.fillStyle = P.hudEdge;
   ctx.fillRect(0, 598, VIEW.width, 2);
-  wrap(ctx, state.message, 16, 616, 820, 15, P.ink, 20);
+  wrap(ctx, state.message, 16, 612, 820, 15, P.ink, 18);
   // Stalled hint pulse: after 45 idle seconds the Hint button glows.
   const stalled = state.screen === 'play' && state.idle > 45;
   if (stalled) text(ctx, 'Stuck? The room has stalled — a hint is ready.', 852, 618, 12, P.amber, 'left');
@@ -503,19 +512,19 @@ function drawEnd(ctx, state, best) {
   ctx.fillStyle = won ? 'rgba(255,233,176,0.20)' : 'rgba(11,26,32,0.72)';
   ctx.fillRect(0, 58, VIEW.width, 540);
   ctx.fillStyle = 'rgba(14,33,41,0.96)';
-  rr(ctx, cx - 340, 150, 680, 360, 12); ctx.fill();
-  ctx.strokeStyle = won ? P.green : P.red; ctx.lineWidth = 2; rr(ctx, cx - 340, 150, 680, 360, 12); ctx.stroke();
-  text(ctx, won ? 'YOU ESCAPED' : 'THE AIR RAN OUT', cx, 216, 38, won ? P.green : P.red, 'center', FONT, 'bold');
+  rr(ctx, cx - 340, 224, 680, 316, 12); ctx.fill();
+  ctx.strokeStyle = won ? P.green : P.red; ctx.lineWidth = 2; rr(ctx, cx - 340, 224, 680, 316, 12); ctx.stroke();
+  text(ctx, won ? 'YOU ESCAPED' : 'THE AIR RAN OUT', cx, 268, 38, won ? P.green : P.red, 'center', FONT, 'bold');
   wrap(ctx, won
     ? 'All three locks open. Behind you, three clues are ash — and every number they showed is safe in your notebook.'
-    : 'Smoke fills the archive. The clues you burned are gone, but a fresh archive deals a fresh code.', cx, 262, 560, 15, P.ink, 22, 'center');
+    : 'Smoke fills the archive. The clues you burned are gone, but a fresh archive deals a fresh code.', cx, 306, 560, 15, P.ink, 22, 'center');
   const mm = Math.floor(state.time / 60), ss = String(Math.floor(state.time % 60)).padStart(2, '0');
-  text(ctx, `time ${mm}:${ss} · moves ${state.moves} · wrong tries ${state.wrong} · clues burned ${state.burns} · air left ${state.air}`, cx, 330, 14, P.dim, 'center');
-  text(ctx, `SCORE ${score(state)}`, cx, 366, 24, P.amber, 'center', FONT, 'bold');
-  if (best) text(ctx, `best escape ${Math.floor(best / 60)}:${String(best % 60).padStart(2, '0')}`, cx, 398, 13, P.dim, 'center');
+  text(ctx, `time ${mm}:${ss} · moves ${state.moves} · wrong tries ${state.wrong} · clues burned ${state.burns} · air left ${state.air}`, cx, 364, 14, P.dim, 'center');
+  text(ctx, `SCORE ${score(state)}`, cx, 398, 24, P.amber, 'center', FONT, 'bold');
+  if (best) text(ctx, `best escape ${Math.floor(best / 60)}:${String(best % 60).padStart(2, '0')}`, cx, 424, 13, P.dim, 'center');
   ctx.fillStyle = P.brass;
-  rr(ctx, cx - 140, 430, 280, 54, 8); ctx.fill();
-  text(ctx, 'PLAY AGAIN', cx, 458, 17, P.paperInk, 'center', FONT_UI, 'bold');
+  rr(ctx, cx - 140, 448, 280, 54, 8); ctx.fill();
+  text(ctx, 'PLAY AGAIN', cx, 476, 17, P.paperInk, 'center', FONT_UI, 'bold');
 }
 
 export function draw(ctx, state, t, best) {

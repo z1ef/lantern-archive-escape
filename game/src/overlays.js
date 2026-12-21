@@ -101,18 +101,18 @@ function drawBurn(ctx, state, t) {
   const o = OVERLAY;
   parchment(ctx, o.x + 90, o.y + 80, o.w - 180, 280);
   // Burning edge: dark curl rising from the bottom, flame licking.
-  const burnY = o.y + 360 - 60 - Math.sin(t * 2.2) * 8;
+  const burnY = o.y + 360 - 40 - Math.sin(t * 2.2) * 6;
   ctx.fillStyle = '#2a1f18';
   ctx.fillRect(o.x + 90, burnY, o.w - 180, o.y + 360 - burnY);
   ctx.fillStyle = P.flame;
   for (let i = 0; i < 9; i++) {
     const fx = o.x + 130 + i * 62;
-    const fh = 26 + Math.sin(t * 11 + i * 1.7) * 10;
-    ctx.beginPath(); ctx.ellipse(fx, burnY - fh / 3, 9, fh, 0, 0, Math.PI * 2); ctx.fill();
+    const fh = 17 + Math.sin(t * 11 + i * 1.7) * 6;
+    ctx.beginPath(); ctx.ellipse(fx, burnY - fh / 3, 8, fh, 0, 0, Math.PI * 2); ctx.fill();
   }
-  wrapC(ctx, clueHidden(state, id), o.x + o.w / 2, o.y + 170, o.w - 280, 21, P.paperInk, 32, FONT);
-  text(ctx, 'Copied into your notebook ✓', o.x + o.w / 2, o.y + 262, 16, '#3f6d3a', 'center', FONT_UI, 'bold');
-  text(ctx, `Oil left: ${state.oil} · Air left: ${state.air}`, o.x + o.w / 2, o.y + 300, 15, P.paperInk, 'center');
+  wrapC(ctx, clueHidden(state, id), o.x + o.w / 2, o.y + 160, o.w - 280, 21, P.paperInk, 32, FONT);
+  text(ctx, 'Copied into your notebook ✓', o.x + o.w / 2, o.y + 246, 16, '#3f6d3a', 'center', FONT_UI, 'bold');
+  text(ctx, `Oil left: ${state.oil} · Air left: ${state.air}`, o.x + o.w / 2, o.y + 278, 15, P.paperInk, 'center');
   text(ctx, 'The clue is ash now. Knowledge is not.', o.x + o.w / 2, o.y + 410, 15, P.amber, 'center', FONT, 'italic');
   text(ctx, 'Click ✕ to return to the room.', o.x + o.w / 2, o.y + 442, 13, P.dim, 'center');
 }
